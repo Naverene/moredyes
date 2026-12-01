@@ -10,13 +10,15 @@ import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.TextureStitchEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.neverandy.moredyes.entity.DyedBoats;
 import net.neverandy.moredyes.reference.Reference;
+import net.neverandy.moredyes.toggle.Toggles;
 import net.neverandy.moredyes.tileentity.ModTileEntities;
 
 import java.util.List;
 
 /**
- * Hooks up the renderers for dyed chests, signs, beds, banners and shulker boxes, dyed sheep, carpets on llamas and
+ * Hooks up the renderers for dyed chests, signs, beds, banners and shulker boxes, dyed boats, dyed sheep, carpets on llamas and
  * moving dyed pistons.
  */
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -36,6 +38,10 @@ public final class ClientRenderers
         event.registerBlockEntityRenderer(ModTileEntities.BED.get(), DyedBedRenderer::new);
         event.registerBlockEntityRenderer(BlockEntityType.BANNER, DyedBannerRenderer::new);
         event.registerBlockEntityRenderer(BlockEntityType.SHULKER_BOX, DyedShulkerBoxRenderer::new);
+        if (Toggles.boats)
+        {
+            event.registerEntityRenderer(DyedBoats.BOAT.get(), DyedBoatRenderer::new);
+        }
     }
 
     /** In 1.18.2 the bed and shulker box atlases only hold the textures added to them, so the grey dyed ones are added. */

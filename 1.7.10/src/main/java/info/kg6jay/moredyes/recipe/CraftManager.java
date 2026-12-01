@@ -705,6 +705,23 @@ public class CraftManager {
                     addPriorityRecipe(
                         new ShapedOreRecipe(new ItemStack(MDBlock.workbench[a], 1, i), "PP", "PP", 'P', plank));
                 }
+                // Five dyed planks of any wood in one shade make a dyed boat, and a boat (vanilla or dyed) and a dye
+                // dye it.
+                if (MDItem.boat != null) {
+                    for (Block[] wood : woods) {
+                        addPriorityRecipe(
+                            new ShapedOreRecipe(
+                                new ItemStack(MDItem.boat, 1, color),
+                                "P P",
+                                "PPP",
+                                'P',
+                                new ItemStack(wood[a], 1, i)));
+                    }
+                    for (ItemStack boat : new ItemStack[] { new ItemStack(Items.boat),
+                        new ItemStack(MDItem.boat, 1, OreDictionary.WILDCARD_VALUE) }) {
+                        GameRegistry.addShapelessRecipe(new ItemStack(MDItem.boat, 1, color), boat, dye);
+                    }
+                }
                 for (Block[] wood : woods) {
                     addPriorityRecipe(
                         new ShapedOreRecipe(

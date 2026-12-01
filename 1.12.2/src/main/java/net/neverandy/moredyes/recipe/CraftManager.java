@@ -380,6 +380,14 @@ public class CraftManager
 
 		registerFurnishings(index,g,s,dye);
 
+		// Boats: five dyed oak planks of one shade, like vanilla, or any boat and a dye
+		if(MDItem.boat!=null)
+		{
+			ItemStack boat=new ItemStack(MDItem.boat,1,index);
+			shaped("boat/"+color,"boat",boat,"P P","PPP",'P',new ItemStack(MDBlock.plank[g],1,s));
+			shapeless("dyeing/boat_"+color,"boat",boat.copy(),boats(),dye);
+		}
+
 		// Signs: six dyed oak planks of one shade and a stick, like vanilla, or eight vanilla signs around a dye
 		ItemStack sign=new ItemStack(MDItem.sign,3,index);
 		signs.add(shaped("sign/"+color,"sign",sign,"PPP","PPP"," S ",'P',new ItemStack(MDBlock.plank[g],1,s),'S',"stickWood"));
@@ -403,6 +411,13 @@ public class CraftManager
 		shaped("banner/"+color,"banner",new ItemStack(MDItem.banner,1,index),"WWW","WWW"," S ",'W',wool,'S',"stickWood");
 		keepNbt("dyeing/banner_"+color,"banner",new ItemStack(MDItem.banner,1,index),new ItemStack(Items.BANNER,1,15),dye);
 		keepNbt("dyeing/shulker_box_"+color,"shulker_box",new ItemStack(MDBlock.shulkerBox,1,index),shulkerBoxes(),dye);
+	}
+	/** Every boat, vanilla and dyed. */
+	private static Ingredient boats()
+	{
+		return Ingredient.fromStacks(new ItemStack(Items.BOAT),new ItemStack(Items.SPRUCE_BOAT),new ItemStack(Items.BIRCH_BOAT),
+				new ItemStack(Items.JUNGLE_BOAT),new ItemStack(Items.ACACIA_BOAT),new ItemStack(Items.DARK_OAK_BOAT),
+				new ItemStack(MDItem.boat,1,OreDictionary.WILDCARD_VALUE));
 	}
 	/** Every shulker box, vanilla and dyed. */
 	private static Ingredient shulkerBoxes()

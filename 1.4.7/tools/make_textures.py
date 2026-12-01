@@ -11,6 +11,7 @@ Writes:
   src/main/resources/moredyes/chest.png       grey single chest model texture
   src/main/resources/moredyes/largechest.png  grey double chest model texture
   src/main/resources/moredyes/sign.png        grey sign model texture
+  src/main/resources/moredyes/boat.png        grey boat model texture
   src/main/java/info/kg6jay/moredyes/Textures.java  the index of each texture in the sheet
 
 Usage: python3 tools/make_textures.py [path to a Minecraft 1.7.10 client jar]
@@ -234,12 +235,14 @@ SOURCES = [
     ("lampSolidOn", "tinted/lamp_solid_on", grey),
     # Plain white, for the see-through halo around a lit lamp (client/LampRenderer tints it and sets its alpha).
     ("lampHalo", "white", keep),
+    ("boatItem", "items/boat", grey),
 ]
 
 MODELS = [
     ("chest.png", "entity/chest/normal"),
     ("largechest.png", "entity/chest/normal_double"),
     ("sign.png", "entity/sign"),
+    ("boat.png", "entity/boat"),
 ]
 
 
@@ -308,6 +311,7 @@ def main():
         "    public static final String CHEST = \"/moredyes/chest.png\";",
         "    public static final String LARGE_CHEST = \"/moredyes/largechest.png\";",
         "    public static final String SIGN = \"/moredyes/sign.png\";",
+        "    public static final String BOAT = \"/moredyes/boat.png\";",
         "",
     ]
     for index, (key, _, _) in enumerate(SOURCES):

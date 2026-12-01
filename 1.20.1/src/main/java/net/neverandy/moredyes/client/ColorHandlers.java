@@ -11,6 +11,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.neverandy.moredyes.api.MoreDyesAPI;
 import net.neverandy.moredyes.block.MDBlock;
+import net.neverandy.moredyes.entity.DyedBoats;
 import net.neverandy.moredyes.item.MDItem;
 import net.neverandy.moredyes.item.MDItemDye;
 import net.neverandy.moredyes.reference.Reference;
@@ -96,6 +97,12 @@ public final class ColorHandlers
         {
             int color = colorOf(ForgeRegistries.ITEMS.getKey(dye));
             event.register((stack, tintIndex) -> tintIndex == 0 ? color : WHITE, dye);
+        }
+        // Dyed boats: layer 0 is the boat, layer 1 a chest boat's chest in its own colors.
+        for (RegistryObject<Item> entry : DyedBoats.items())
+        {
+            int color = colorOf(entry.getId());
+            event.register((stack, tintIndex) -> tintIndex == 0 ? color : WHITE, entry.get());
         }
     }
 }

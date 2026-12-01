@@ -50,6 +50,7 @@ public final class Config {
         .define("wall_blocks", true);
     private static final ModConfigSpec.BooleanValue FENCES = STARTUP.comment("Add dyed wooden fences").define("fence_blocks", true);
     private static final ModConfigSpec.BooleanValue PANES = STARTUP.comment("Add dyed glass panes").define("pane_blocks", true);
+    private static final ModConfigSpec.BooleanValue BOATS = STARTUP.comment("Add dyed boats and chest boats").define("boats", true);
     private static final ModConfigSpec.ConfigValue<List<? extends String>> DISABLED_BLOCKS = STARTUP
         .comment("Block types to leave out, named as in their ids without the color: \"concrete_powder\" leaves out",
             "moredyes:concrete_powder_c56685 and every other color. Leaving out a block also leaves out its slabs, stairs and",
@@ -83,6 +84,7 @@ public final class Config {
         Toggles.walls = WALLS.get();
         Toggles.fences = FENCES.get();
         Toggles.panes = PANES.get();
+        Toggles.boats = BOATS.get();
         Toggles.setDisabledTypes(DISABLED_BLOCKS.get());
         Toggles.storageDrawers = STORAGE_DRAWERS.get();
         // The biome modifier lists both features; leaving one out takes it off that list (see toggle/DataFilter).

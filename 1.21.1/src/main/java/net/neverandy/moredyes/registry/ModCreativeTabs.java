@@ -14,6 +14,7 @@ import net.neverandy.moredyes.MoreDyes;
 import net.neverandy.moredyes.block.Kind;
 import net.neverandy.moredyes.color.MixColor;
 import net.neverandy.moredyes.color.MixColors;
+import net.neverandy.moredyes.entity.DyedBoats;
 
 /** The creative tabs: Dyes, Blocks, Trees and Plants from the original mod, and Slabs and Stairs. */
 public final class ModCreativeTabs {
@@ -57,6 +58,9 @@ public final class ModCreativeTabs {
             .displayItems((parameters, output) -> {
                 for (Kind kind : kinds) {
                     MixColors.ALL.forEach(color -> output.accept(ModItems.get(kind, color).get()));
+                }
+                if (tab == Kind.Tab.TREES) {
+                    DyedBoats.items().forEach(boat -> output.accept(boat.get()));
                 }
             })
             .build());

@@ -1,5 +1,6 @@
 package net.neverandy.moredyes;
 
+import net.minecraft.core.dispenser.BoatDispenseItemBehavior;
 import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
@@ -18,6 +19,7 @@ import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.FireBlock;
 import net.minecraft.world.level.block.state.properties.BedPart;
 
+import net.neverandy.moredyes.entity.DyedBoats;
 import net.neverandy.moredyes.block.Kind;
 import net.neverandy.moredyes.color.MixColor;
 import net.neverandy.moredyes.color.MixColors;
@@ -50,6 +52,7 @@ public class MoreDyes implements ModInitializer {
                 Toggles.unknownTypes(), Toggles.knownTypes());
         }
         ModItems.register();
+        DyedBoats.register();
         ModComponents.register();
         ModBlockEntities.register();
         ModRecipes.register();
@@ -64,6 +67,10 @@ public class MoreDyes implements ModInitializer {
         for (Block bed : ModBlocks.beds()) {
             PoiTypes.registerBlockStates(home, bed.getStateDefinition().getPossibleStates().stream()
                 .filter(state -> state.getValue(BedBlock.PART) == BedPart.HEAD).collect(Collectors.toUnmodifiableSet()));
+        }
+        // Dispensers place dyed boats, like vanilla ones.
+        for (DyedBoats.Entry boat : DyedBoats.ALL) {
+            DispenserBlock.registerBehavior(boat.item(), new BoatDispenseItemBehavior(boat.entity()));
         }
         // Dispensers place dyed shulker boxes, like vanilla ones.
         for (MixColor color : MixColors.ALL) {

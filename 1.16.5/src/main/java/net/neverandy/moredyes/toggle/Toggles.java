@@ -25,6 +25,7 @@ public final class Toggles
     public static boolean walls = true;
     public static boolean fences = true;
     public static boolean panes = true;
+    public static boolean boats = true;
     public static boolean ironChests = true;
     public static boolean ironShulkerBoxes = true;
     public static boolean storageDrawers = true;

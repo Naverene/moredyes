@@ -8,6 +8,7 @@ import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.renderer.RenderType;
@@ -26,7 +27,10 @@ import net.neverandy.moredyes.compat.ironchest.IronChestCompat;
 import net.neverandy.moredyes.compat.ironchest.client.IronChestClient;
 import net.neverandy.moredyes.compat.storagedrawers.StorageDrawersCompat;
 import net.neverandy.moredyes.compat.storagedrawers.client.StorageDrawersClient;
+import net.neverandy.moredyes.entity.DyedBoats;
+import net.neverandy.moredyes.item.DyedBoatItem;
 import net.neverandy.moredyes.registry.ModBlockEntities;
+import net.neverandy.moredyes.toggle.Toggles;
 import net.neverandy.moredyes.registry.ModBlocks;
 
 /**
@@ -102,13 +106,20 @@ public class MoreDyesClient implements ClientModInitializer {
                 continue;
             }
             int tint = Tints.itemTint(item);
-            if (tint != -1) {
+            if (item instanceof DyedBoatItem) {
+                // Layer 0 is the boat, layer 1 a chest boat's chest in its own colors.
+                ColorProviderRegistry.ITEM.register((stack, tintIndex) -> tintIndex == 0 ? tint : -1, item);
+            } else if (tint != -1) {
                 ColorProviderRegistry.ITEM.register((stack, tintIndex) -> tintIndex == 0 ? tint : tintIndex == 1 ? Tints.glow(tint) : -1, item);
             }
         }
     }
 
     private static void renderers() {
+        if (Toggles.boats) {
+            EntityRendererRegistry.register(DyedBoats.BOAT, context -> new DyedBoatRenderer<>(context, false));
+            EntityRendererRegistry.register(DyedBoats.CHEST_BOAT, context -> new DyedBoatRenderer<>(context, true));
+        }
         BlockEntityRendererRegistry.register(ModBlockEntities.CHEST, DyedChestRenderer::new);
         // Replaces vanilla's renderer for moving pistons, so dyed pistons draw their own head while retracting.
         BlockEntityRendererRegistry.register(BlockEntityType.PISTON, DyedPistonRenderer::new);

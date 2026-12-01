@@ -6,12 +6,14 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
 import net.minecraft.client.renderer.entity.LlamaRenderer;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neverandy.moredyes.block.DyedShapes;
 import net.neverandy.moredyes.block.MDBlock;
+import net.neverandy.moredyes.entity.DyedBoats;
 import net.neverandy.moredyes.compat.ironchest.client.IronChestClient;
 import net.neverandy.moredyes.compat.storagedrawers.client.StorageDrawersClient;
 import net.neverandy.moredyes.tileentity.ModTileEntities;
@@ -116,6 +118,11 @@ public final class ClientSetup implements ClientModInitializer
         BlockEntityRenderers.register(ModTileEntities.BED, DyedBedRenderer::new);
         BlockEntityRenderers.register(BlockEntityType.BANNER, DyedBannerRenderer::new);
         BlockEntityRenderers.register(BlockEntityType.SHULKER_BOX, DyedShulkerBoxRenderer::new);
+        if (DyedBoats.BOAT != null)
+        {
+            EntityRendererRegistry.register(DyedBoats.BOAT, context -> new DyedBoatRenderer<>(context, false));
+            EntityRendererRegistry.register(DyedBoats.CHEST_BOAT, context -> new DyedBoatRenderer<>(context, true));
+        }
         for (Block[] blocks : new Block[][] {MDBlock.beds(), MDBlock.bannerArray, MDBlock.shulkerBoxArray})
         {
             for (Block block : blocks)

@@ -28,6 +28,8 @@ import net.neverandy.moredyes.block.BlockSapling;
 import net.neverandy.moredyes.block.DyedShapes;
 import net.neverandy.moredyes.block.FlowerBlock;
 import net.neverandy.moredyes.block.MDBlock;
+import net.neverandy.moredyes.entity.DyedBoats;
+import net.neverandy.moredyes.item.DyedBoatItem;
 import net.neverandy.moredyes.item.MDItem;
 import net.neverandy.moredyes.item.MDItemDye;
 import net.neverandy.moredyes.reference.Reference;
@@ -132,6 +134,11 @@ public class ModItemModelProvider extends ItemModelProvider
         for (MDItemDye dye : MDItem.dye)
         {
             singleTexture(dye.getRegistryName().getPath(), mcLoc("item/generated"), "layer0", modLoc("block/tinted/dye"));
+        }
+        // Dyed boats are one grey boat texture, tinted like the dyes.
+        for (DyedBoatItem boat : DyedBoats.boats)
+        {
+            singleTexture(boat.getRegistryName().getPath(), mcLoc("item/generated"), "layer0", modLoc("item/dyed_boat"));
         }
     }
 

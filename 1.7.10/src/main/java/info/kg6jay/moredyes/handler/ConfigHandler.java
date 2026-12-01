@@ -30,6 +30,7 @@ public class ConfigHandler {
     public static boolean rple = true;
     public static boolean gregtech_recipes = true;
     public static boolean wood_bed_frames = true;
+    public static boolean boats = true;
 
     public static void init(File configFile) {
         if (config == null) {
@@ -164,6 +165,11 @@ public class ConfigHandler {
             Configuration.CATEGORY_GENERAL,
             true,
             "Set to false to leave out the GregTech mixer and chemical bath recipes. Only matters when GregTech is installed; restart the game after changing it.");
+        boats = config.getBoolean(
+            "Boats",
+            Configuration.CATEGORY_GENERAL,
+            true,
+            "Set to false to leave out the dyed boats; restart the game after changing it.");
         wood_bed_frames = config.getBoolean(
             "WoodBedFrames",
             Configuration.CATEGORY_GENERAL,

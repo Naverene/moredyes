@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.neverandy.moredyes.block.MDBlock;
+import net.neverandy.moredyes.entity.DyedBoats;
 import net.neverandy.moredyes.reference.Reference;
 
 import java.util.concurrent.CompletableFuture;
@@ -25,6 +26,7 @@ public class ModItemTagsProvider extends ItemTagsProvider
 {
     /** Every shulker box, vanilla and dyed, for the recipes that dye one; 1.20.1 has no such item tag of its own. */
     public static final TagKey<Item> SHULKER_BOXES = ItemTags.create(new ResourceLocation(Reference.MOD_ID, "shulker_boxes"));
+    public static final TagKey<Item> BOATS = ItemTags.create(new ResourceLocation(Reference.MOD_ID, "boats"));
 
     public ModItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup,
                                CompletableFuture<TagsProvider.TagLookup<Block>> blockTags, ExistingFileHelper existingFileHelper)
@@ -68,6 +70,15 @@ public class ModItemTagsProvider extends ItemTagsProvider
         for (Block box : MDBlock.shulkerBoxArray)
         {
             tag(SHULKER_BOXES).add(box.asItem());
+        }
+        // Dyed boats count as boats. moredyes:boats is the boats without a chest (minecraft:boats has the chest boats
+        // too), which a dye turns into a dyed boat.
+        tag(BOATS).add(Items.OAK_BOAT, Items.SPRUCE_BOAT, Items.BIRCH_BOAT, Items.JUNGLE_BOAT, Items.ACACIA_BOAT, Items.DARK_OAK_BOAT, Items.MANGROVE_BOAT, Items.BAMBOO_RAFT, Items.CHERRY_BOAT);
+        for (int i = 0; i < DyedBoats.boats.length; i++)
+        {
+            tag(BOATS).add(DyedBoats.boats[i]);
+            tag(ItemTags.BOATS).add(DyedBoats.boats[i]);
+            tag(ItemTags.CHEST_BOATS).add(DyedBoats.chestBoats[i]);
         }
     }
 }

@@ -20,6 +20,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.common.registry.GameRegistry;
 import cpw.mods.fml.common.registry.LanguageRegistry;
 import info.kg6jay.moredyes.block.MDBlocks;
+import info.kg6jay.moredyes.entity.EntityDyedBoat;
 import info.kg6jay.moredyes.entity.EntityFallingDyed;
 import info.kg6jay.moredyes.handler.BonemealHandler;
 import info.kg6jay.moredyes.handler.CauldronWashHandler;
@@ -83,6 +84,10 @@ public class MoreDyes {
         ore("treeLeaves", MDBlocks.leaves);
 
         EntityRegistry.registerModEntity(EntityFallingDyed.class, "FallingDyed", 0, this, 160, 20, true);
+        if (MDItems.boat != null) {
+            // Tracked like the vanilla boat: 80 blocks, every 3 ticks, with its speed.
+            EntityRegistry.registerModEntity(EntityDyedBoat.class, "DyedBoat", 1, this, 80, 3, true);
+        }
         NetworkRegistry.instance().registerGuiHandler(this, new GuiHandler());
         GameRegistry.registerWorldGenerator(new PlantGenerator());
         GameRegistry.registerWorldGenerator(new StoneGenerator());

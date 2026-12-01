@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "minecraft:boats"
+    },
+    {
+      "item": "moredyes:734cc5_dye"
+    }
+  ],
+  "result": {
+    "item": "moredyes:boat_734cc5"
+  }
+}

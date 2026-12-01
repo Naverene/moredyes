@@ -24,6 +24,8 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
+import net.neverandy.moredyes.toggle.Toggles;
+import net.neverandy.moredyes.entity.DyedBoats;
 import net.neverandy.moredyes.MoreDyes;
 import net.neverandy.moredyes.block.Kind;
 import net.neverandy.moredyes.compat.storagedrawers.StorageDrawersCompat;
@@ -110,6 +112,11 @@ public class MoreDyesClient {
                 event.register((stack, tintIndex) -> tintIndex == 0 ? tint : tintIndex == 1 ? Tints.glow(tint) : -1, item);
             }
         }
+        // Dyed boats: layer 0 is the boat, layer 1 a chest boat's chest in its own colors.
+        for (var entry : DyedBoats.items()) {
+            int tint = Tints.itemTint(entry.get());
+            event.register((stack, tintIndex) -> tintIndex == 0 ? tint : -1, entry.get());
+        }
     }
 
     private static void renderers(EntityRenderersEvent.RegisterRenderers event) {
@@ -123,6 +130,10 @@ public class MoreDyesClient {
         event.registerBlockEntityRenderer(ModBlockEntities.BED.get(), DyedBedRenderer::new);
         event.registerBlockEntityRenderer(BlockEntityType.BANNER, DyedBannerRenderer::new);
         event.registerBlockEntityRenderer(BlockEntityType.SHULKER_BOX, DyedShulkerBoxRenderer::new);
+        if (Toggles.boats) {
+            event.registerEntityRenderer(DyedBoats.BOAT.get(), context -> new DyedBoatRenderer<>(context, false));
+            event.registerEntityRenderer(DyedBoats.CHEST_BOAT.get(), context -> new DyedBoatRenderer<>(context, true));
+        }
     }
 
     /** Llamas wear dyed carpets. */

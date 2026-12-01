@@ -10,6 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import net.neverandy.moredyes.entity.DyedBoats;
 import net.neverandy.moredyes.MoreDyes;
 import net.neverandy.moredyes.block.Kind;
 import net.neverandy.moredyes.color.MixColor;
@@ -57,6 +58,9 @@ public final class ModCreativeTabs {
             .displayItems((parameters, output) -> {
                 for (Kind kind : kinds) {
                     MixColors.ALL.forEach(color -> output.accept(ModItems.get(kind, color).get()));
+                }
+                if (tab == Kind.Tab.TREES) {
+                    DyedBoats.ALL.forEach(boat -> output.accept(boat.item().get()));
                 }
             })
             .build());

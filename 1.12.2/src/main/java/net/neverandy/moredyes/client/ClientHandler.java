@@ -26,6 +26,8 @@ import net.minecraft.entity.passive.EntityLlama;
 import net.minecraft.entity.passive.EntitySheep;
 import net.minecraft.entity.passive.EntityWolf;
 import net.minecraft.item.Item;
+import net.neverandy.moredyes.entity.EntityDyedBoat;
+import net.minecraftforge.fml.client.registry.RenderingRegistry;
 import net.minecraftforge.client.event.ModelRegistryEvent;
 import net.minecraftforge.client.model.ModelLoader;
 import net.minecraftforge.fml.client.registry.ClientRegistry;
@@ -149,6 +151,14 @@ public class ClientHandler
 			ModelLoader.setCustomModelResourceLocation(MDItem.bed,meta,new ModelResourceLocation(Reference.MOD_ID+":bed","inventory"));
 			ModelLoader.setCustomModelResourceLocation(MDItem.banner,meta,new ModelResourceLocation(Reference.MOD_ID+":banner","inventory"));
 		}
+		if(MDItem.boat!=null)
+		{
+			for(int meta=0;meta<ColorStrings.ALL.length;meta++)
+			{
+				ModelLoader.setCustomModelResourceLocation(MDItem.boat,meta,new ModelResourceLocation(Reference.MOD_ID+":boat","inventory"));
+			}
+			RenderingRegistry.registerEntityRenderingHandler(EntityDyedBoat.class,RenderDyedBoat::new);
+		}
 		particleModel(MDBlock.shulkerBox,"shulker_box");
 		Item shulkerBox=Item.getItemFromBlock(MDBlock.shulkerBox);
 		for(int meta=0;meta<ColorStrings.ALL.length;meta++)
@@ -216,6 +226,13 @@ public class ClientHandler
 		{
 			return tintIndex==TINTED?TileColor.rgb(stack.getMetadata()):-1;
 		},MDItem.sign);
+		if(MDItem.boat!=null)
+		{
+			mc.getItemColors().registerItemColorHandler((stack,tintIndex)->
+			{
+				return tintIndex==TINTED?TileColor.rgb(stack.getMetadata()):-1;
+			},MDItem.boat);
+		}
 	}
 
 	/** Swaps the wool layer of the vanilla sheep renderer for one that knows the mod's colors. */

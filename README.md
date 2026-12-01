@@ -37,6 +37,7 @@ are turned off disappear from worlds that already have them.
 | `generate_trees`, `generate_flowers` | Grow dye trees and dyed tulips in new chunks. |
 | `iron_chests`, `storage_drawers` | Add dyed Iron Chests and Storage Drawers when those mods are installed. |
 | `iron_shulker_boxes` | Add dyed Iron Shulker Boxes when that mod is installed (1.16.5 and 1.20.1; on 1.12.2 it is `ironShulkerBoxes`, for the boxes in Iron Chests). |
+| `boats` | Add dyed boats, and dyed chest boats on 1.19.2 and newer (`true` by default). On 1.7.10 and 1.4.7 it is `Boats`, on 1.12.2 `boats`, in the `.cfg` file. |
 | `Compat_EtFuturum` | 1.7.10 only: add dyed Et Futurum Requiem shulker boxes when that mod is installed. |
 
 Where the settings live:
@@ -44,7 +45,7 @@ Where the settings live:
 - Forge 1.16.5 to 1.20.1: `config/moredyes-client.toml` (on servers too, since it decides which blocks exist).
 - NeoForge 1.21.1 and newer: `config/moredyes-startup.toml`.
 - Fabric: `config/moredyes.properties`, with lists written as `disabled_blocks=chest,piston,sign`.
-- 1.7.10 and 1.12.2 have only the world gen, Iron Chests, Iron Shulker Boxes, Et Futurum, Storage Drawers and GregTech recipe switches, in the
+- 1.7.10 and 1.12.2 have only the world gen, boat, Iron Chests, Iron Shulker Boxes, Et Futurum, Storage Drawers and GregTech recipe switches, in the
   mod's `.cfg` file (see that version's README).
 
 ## Wild sheep colors
@@ -108,6 +109,17 @@ Dyes bed in the vanilla color, so it can keep its wood. Dyeing a bed or washing 
 To turn this off, set `wood_bed_frames` to `false` (`woodBedFrames` in the 1.12.2 config, `WoodBedFrames` in the
 1.7.10 one). New beds then get the plain oak frame, as in vanilla, and beds crafted before keep their wood. It lives
 in the same file as the wild sheep settings above.
+
+## Dyed boats
+
+Every More Dyes color has a boat, in every version. Five dyed planks of one shade make one, like vanilla, and any boat
+with a dye becomes a dyed boat of that color. From 1.19.2, where vanilla has chest boats, a dyed boat and a chest make a
+dyed chest boat, and any chest boat with a dye dyes it; the chest keeps its own colors. Dyed boats count as boats for
+other mods (`#minecraft:boats` and `#minecraft:chest_boats` where there are tags). Turn them off with the `boats`
+setting above.
+
+The boats are drawn from one grey texture tinted in code, like the blocks. `tools/make_boat_textures.py` makes those
+textures from a version's vanilla oak boat (1.7.10 makes its own at runtime and 1.4.7 in `tools/make_textures.py`).
 
 ## For other mods
 

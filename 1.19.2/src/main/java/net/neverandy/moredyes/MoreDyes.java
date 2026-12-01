@@ -13,6 +13,7 @@ import net.neverandy.moredyes.block.MDBlock;
 import net.neverandy.moredyes.compat.ironchest.IronChestCompat;
 import net.neverandy.moredyes.compat.storagedrawers.StorageDrawersCompat;
 import net.neverandy.moredyes.data.condition.WallsEnabledCondition;
+import net.neverandy.moredyes.entity.DyedBoats;
 import net.neverandy.moredyes.item.MDItem;
 import net.neverandy.moredyes.item.crafting.ModRecipes;
 import net.neverandy.moredyes.network.ModNetwork;
@@ -42,6 +43,7 @@ public class MoreDyes
         MDBlock.register(modBus);
         warnUnknownTypes();
         MDItem.register(modBus);
+        DyedBoats.register(modBus);
         ModTileEntities.register(modBus);
         ModWorldGen.register(modBus);
         ModRecipes.register(modBus);

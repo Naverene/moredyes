@@ -1,9 +1,11 @@
-// 1.19.2	2026-10-26T16:36:13.557736242	Tags for minecraft:item
+// 1.19.2	2026-12-01T04:59:06.056696941	Tags for minecraft:item
 9b98ec306699a99d65617ed2369d84f8ad9f0412 data/forge/tags/items/chests/wooden.json
 800f226419fec3480e88dab2a80eb4ade90ce7c3 data/forge/tags/items/glass.json
 013f4259fb10fdf4d9531637238969a4699f2023 data/forge/tags/items/glass_panes.json
 c9d91b583bb6554cb9243b0c61f233b2a33cb9e2 data/minecraft/tags/items/banners.json
 634f6dd2cd5c30ea2278edc3917212c075b182e9 data/minecraft/tags/items/beds.json
+4451fad6066e6a702424ee0146c3b20e3825bf4d data/minecraft/tags/items/boats.json
+e670d6249fdfaf520f394357caf1afc988810ae6 data/minecraft/tags/items/chest_boats.json
 cc6c18a7810ef5f3b7fc7c85ec6c77af4946fca8 data/minecraft/tags/items/leaves.json
 80e0efbc572d896b8958609c7751161bd1f7ed23 data/minecraft/tags/items/logs_that_burn.json
 12d52c39421d6790f33f190c5d80a00cc73798c1 data/minecraft/tags/items/planks.json
@@ -19,4 +21,5 @@ f5c878d546040e65966f80bcca6c6d034a668e35 data/minecraft/tags/items/wooden_fences
 eaf995ac6a0deb0af706f89ae984257581fab7eb data/minecraft/tags/items/wooden_stairs.json
 c6e91f76a9cb0e8b8a571c16219ee02d8493bbda data/minecraft/tags/items/wool.json
 f62804a72c844e56c3bf512b08af75bd79f9a066 data/minecraft/tags/items/wool_carpets.json
+9b94d0a12d1f9410b9f744d313d0960bd613fba2 data/moredyes/tags/items/boats.json
 a42395cee8fa6b4ed7ef3c528da56d991f5bb0fb data/moredyes/tags/items/shulker_boxes.json

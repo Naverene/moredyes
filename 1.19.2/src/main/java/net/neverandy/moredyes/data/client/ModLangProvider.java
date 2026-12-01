@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraftforge.common.data.LanguageProvider;
 import net.neverandy.moredyes.block.DyedShapes;
 import net.neverandy.moredyes.block.MDBlock;
+import net.neverandy.moredyes.entity.DyedBoats;
 import net.neverandy.moredyes.compat.ItemGroups;
 import net.neverandy.moredyes.item.MDItem;
 import net.neverandy.moredyes.reference.ColorStrings;
@@ -54,6 +55,9 @@ public class ModLangProvider extends LanguageProvider
             add("block.moredyes.dyed_" + size, "%s " + (size.startsWith("half") ? "Half Drawers " : "Drawers ") + grid);
         }
 
+        add(DyedBoats.BOAT.get(), "Boat");
+        add(DyedBoats.CHEST_BOAT.get(), "Boat with Chest");
+
         for (int i = 0; i < ColorStrings.ALL.length; i++)
         {
             String c = ColorStrings.ALL[i].toUpperCase() + " ";
@@ -90,6 +94,8 @@ public class ModLangProvider extends LanguageProvider
             add(MDBlock.signArray[i], c + "Sign");
             add(MDBlock.carpetArray[i], c + "Carpet");
             add(MDBlock.bedArray[i], c + "Bed");
+            add(DyedBoats.boats[i], c + "Boat");
+            add(DyedBoats.chestBoats[i], c + "Boat with Chest");
             if (i < MDBlock.vanillaColorBedArray.length)
             {
                 // The More Dyes beds in vanilla colors are named like vanilla's: "light_gray" -> "Light Gray Bed".

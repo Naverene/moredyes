@@ -1,5 +1,6 @@
 package net.neverandy.moredyes;
 
+import net.minecraft.core.dispenser.BoatDispenseItemBehavior;
 import java.util.stream.Collectors;
 
 import net.minecraft.core.dispenser.ShulkerBoxDispenseBehavior;
@@ -21,6 +22,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 
+import net.neverandy.moredyes.entity.DyedBoats;
 import net.neverandy.moredyes.block.Kind;
 import net.neverandy.moredyes.color.MixColor;
 import net.neverandy.moredyes.color.MixColors;
@@ -53,6 +55,7 @@ public class MoreDyes {
                 Toggles.unknownTypes(), Toggles.knownTypes());
         }
         ModItems.register(modBus);
+        DyedBoats.register(modBus);
         ModComponents.register(modBus);
         ModBlockEntities.register(modBus);
         ModRecipes.register(modBus);
@@ -97,6 +100,10 @@ public class MoreDyes {
     private static void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             CauldronWashing.register();
+            // Dispensers place dyed boats, like vanilla ones.
+            for (DyedBoats.Entry boat : DyedBoats.ALL) {
+                DispenserBlock.registerBehavior(boat.item().get(), new BoatDispenseItemBehavior(boat.entity().get()));
+            }
             // Dispensers place dyed shulker boxes, like vanilla ones.
             for (MixColor color : MixColors.ALL) {
                 var box = ModItems.get(Kind.SHULKER_BOX, color);

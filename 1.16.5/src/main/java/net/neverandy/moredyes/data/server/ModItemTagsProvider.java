@@ -9,6 +9,8 @@ import net.minecraft.item.Items;
 import net.minecraft.tags.ITag;
 import net.minecraft.util.ResourceLocation;
 import net.neverandy.moredyes.block.MDBlock;
+import net.neverandy.moredyes.entity.DyedBoats;
+import net.neverandy.moredyes.item.DyedBoatItem;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.ItemTagsProvider;
 import net.minecraft.tags.BlockTags;
@@ -63,6 +65,11 @@ public class ModItemTagsProvider extends ItemTagsProvider
         for (Block box : MDBlock.shulkerBoxArray)
         {
             getOrCreateBuilder(SHULKER_BOXES).add(box.asItem());
+        }
+        // Dyed boats count as boats, so they can be dyed again.
+        for (DyedBoatItem boat : DyedBoats.boats)
+        {
+            getOrCreateBuilder(ItemTags.BOATS).add(boat);
         }
     }
 }
