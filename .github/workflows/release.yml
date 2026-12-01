@@ -1,0 +1,155 @@
+# Uploads a release's jars to CurseForge, and posts the 1.7.10 jar to Discord, when the release is published.
+#
+# A version tag such as v1.2.0 makes a draft release with every jar (build.yml), but only when every version
+# built and started a server. Publishing that draft on GitHub starts this workflow, so nothing reaches
+# CurseForge until the jars are on GitHub and the release has been looked over.
+#
+# A release made and published on GitHub in one go ("Draft a new release" with a new tag, then "Publish
+# release") is published before its jars are built. This workflow turns it back into a draft, the tag
+# build adds the jars to it, and it waits there to be published again.
+#
+# It can also be started by hand from the Actions tab with a tag, to upload a published release again
+# (for example after a CurseForge upload failed). build.yml starts it that way when a release was
+# published while its jars were still building.
+
+name: Release
+
+on:
+  release:
+    types: [ published ]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Version tag of a published release, such as v1.2.0
+        required: true
+
+# One release at a time, so the same jar is never uploaded twice at once.
+concurrency:
+  group: release-${{ github.event.release.tag_name || inputs.tag }}
+
+jobs:
+  plan:
+    name: Find the release's jars
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      versions: ${{ steps.plan.outputs.versions }}
+      tag: ${{ steps.plan.outputs.tag }}
+      prerelease: ${{ steps.plan.outputs.prerelease }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        # Only the version list (.github/versions.json) is needed.
+        sparse-checkout: .github
+
+    # Each version's jar is named moredyes-<mod version>-<Minecraft version>-<loader>.jar.
+    - name: Match the jars to the versions
+      id: plan
+      run: |
+        versions='[]'
+        if [[ ! "$TAG" =~ ^v[0-9] ]]; then
+          # The rolling dev-build pre-release, or a tag that isn't a version.
+          echo "::notice::$TAG is not a version tag, so nothing is uploaded."
+        else
+          release=$(gh release view "$TAG" --json isDraft,isPrerelease,assets)
+          if [[ $(jq -r .isDraft <<< "$release") == true ]]; then
+            echo "::error::$TAG is still a draft. Publish it on GitHub first."
+            exit 1
+          fi
+          jars=$(jq -c '[.assets[].name | select(endswith(".jar"))]' <<< "$release")
+          if [[ "$jars" == '[]' ]]; then
+            # Published on GitHub before the tag build finished. Hide it again until its jars are there.
+            gh release edit "$TAG" --draft=true > /dev/null
+            echo "::notice::$TAG has no jars yet, so it was turned back into a draft. The tag build adds the jars; publish it again then to upload them to CurseForge."
+          else
+            versions=$(jq -c --argjson jars "$jars" '
+              [.[] | . as $v | "-\($v.mc // $v.dir)-\($v.loader).jar" as $end
+                | ($jars | map(select(endswith($end))) | first) as $jar
+                | select($jar != null) | $v + { jar: $jar }]' .github/versions.json)
+            jq -r --argjson jars "$jars" '
+              .[] | "-\(.mc // .dir)-\(.loader).jar" as $end
+              | select($jars | any(endswith($end)) | not)
+              | "::warning::The release has no jar for \(.dir), so it is not uploaded."' .github/versions.json
+          fi
+          echo "prerelease=$(jq -r .isPrerelease <<< "$release")" >> "$GITHUB_OUTPUT"
+        fi
+        echo "Uploading: $(jq -r 'map(.jar) | join(", ")' <<< "$versions")"
+        echo "versions=$versions" >> "$GITHUB_OUTPUT"
+        echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+  curseforge:
+    name: CurseForge ${{ matrix.dir }}
+    needs: plan
+    if: needs.plan.outputs.versions != '[]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      # One upload failing must not stop the others.
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.versions) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ needs.plan.outputs.tag }}
+      # An upload token from CurseForge (account settings > API Tokens), stored as a repository secret.
+      CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+
+    steps:
+    - name: Download the mod jar
+      run: gh release download "$TAG" --pattern "${{ matrix.jar }}" --dir dist
+
+    # Uploads the jar to https://www.curseforge.com/minecraft/mc-mods/moredyes (project 252137).
+    # A release marked as a pre-release on GitHub goes up as a beta.
+    - name: Upload the release to CurseForge
+      if: env.CURSEFORGE_TOKEN != ''
+      uses: Kir-Antipov/mc-publish@v3.3
+      with:
+        curseforge-id: 252137
+        curseforge-token: ${{ env.CURSEFORGE_TOKEN }}
+        files: dist/*.jar
+        name: More Dyes ${{ needs.plan.outputs.tag }} for Minecraft ${{ matrix.mc || matrix.dir }} (${{ matrix.loader }})
+        version: ${{ needs.plan.outputs.tag }}-${{ matrix.dir }}
+        version-type: ${{ needs.plan.outputs.prerelease == 'true' && 'beta' || 'release' }}
+        changelog: See https://github.com/${{ github.repository }}/releases/tag/${{ needs.plan.outputs.tag }}
+        loaders: ${{ matrix.loader }}
+        game-versions: ${{ matrix.mc || matrix.dir }}
+        java: ${{ matrix.cf_java }}
+
+    - name: Note the skipped CurseForge upload
+      if: env.CURSEFORGE_TOKEN == ''
+      run: echo "::warning::CURSEFORGE_TOKEN is not set, so the ${{ matrix.dir }} jar was not uploaded to CurseForge."
+
+  # Only the 1.7.10 jar goes to Discord.
+  discord:
+    name: Post the 1.7.10 jar to Discord
+    needs: plan
+    if: needs.plan.outputs.versions != '[]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ needs.plan.outputs.tag }}
+      WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+    steps:
+    - name: Post the 1.7.10 jar to Discord
+      run: |
+        [[ -n "$WEBHOOK" ]] || { echo "::warning::DISCORD_WEBHOOK is not set, skipping."; exit 0; }
+        gh release download "$TAG" --pattern '*-1.7.10-*.jar' --dir dist || { echo "::warning::No 1.7.10 jar in $TAG."; exit 0; }
+        url="https://github.com/${GH_REPO}/releases/tag/${TAG}"
+        for jar in dist/*.jar; do
+          msg="**More Dyes** ${TAG}: $(basename "$jar")"
+          if (( $(stat -c %s "$jar") > 9500000 )); then
+            curl -fsS -F "payload_json=$(jq -nc --arg c "$msg (too big for Discord: $url)" '{content:$c}')" "$WEBHOOK"
+          else
+            curl -fsS -F "payload_json=$(jq -nc --arg c "$msg" '{content:$c}')" -F "files[0]=@${jar}" "$WEBHOOK"
+          fi
+        done

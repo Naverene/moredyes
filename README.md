@@ -131,7 +131,10 @@ Other mods can read and use More Dyes colors through tags and the `MoreDyesAPI` 
 
 - Pull requests build only the versions they change.
 - Every push to the default branch (`main`) builds all versions and replaces the **Development build** pre-release with the newest jar for each one.
-- Pushing a tag such as `v1.2.0` builds every version as mod version 1.2.0, publishes a release with all the jars, and uploads each jar to CurseForge (project 252137) when the `CURSEFORGE_TOKEN` secret is set. Push the tag with git (`git tag v1.2.0 && git push origin v1.2.0`) or make the release on GitHub; both work.
+- Pushing a tag such as `v1.2.0` builds every version as mod version 1.2.0 and checks each one starts a server. Only if every version passes, it makes a **draft** release with all the jars. Nothing is public and nothing goes to CurseForge yet. If a version fails there is no draft: fix it and push the tag again.
+- Publishing that draft on GitHub ([`release.yml`](.github/workflows/release.yml)) uploads each jar to CurseForge (project 252137, when the `CURSEFORGE_TOKEN` secret is set; a release marked as a pre-release goes up as a beta) and posts the 1.7.10 jar to Discord.
+- Push the tag with git (`git tag v1.2.0 && git push origin v1.2.0`) or make the release on GitHub. A release made and published on GitHub in one go is turned back into a draft until its jars are built; publish it again once they are there.
+- To upload a published release to CurseForge again, run the **Release** workflow from the Actions tab with its tag.
 
 [`.gitlab-ci.yml`](.gitlab-ci.yml) can build the same versions on a self-hosted GitLab runner, if one is set up. It is not in use now.
 
