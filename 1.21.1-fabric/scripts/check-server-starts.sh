@@ -13,6 +13,9 @@ mkdir -p "$(dirname "$LOG")"
 
 # Lines that mean the server did not start cleanly.
 FAILURE_PATTERN='---- Minecraft Crash Report ----|Mixin apply failed|Could not execute entrypoint|Encountered an unexpected exception|Exception in server tick loop|Failed to start the minecraft server|Parsing error loading|Couldn.t parse (data file|loot table|element)|Couldn.t load (tag|loot table)|/ERROR\]'
+# Error lines that are harmless. Minecraft logs one for each modded entity type that has no data fixer
+# (the dyed boats); vanilla data fixers only cover vanilla entities, so ours never have one.
+IGNORE_PATTERN='No data fixer registered for moredyes:'
 
 # The server asks for the Minecraft EULA unless it is already accepted. A fresh world each time,
 # so world generation (dye trees and tulips) is exercised too.
@@ -38,9 +41,9 @@ done
 pkill -f "[f]abric.dli.config=$(pwd)/" || true
 wait "$gradle_pid"
 
-if grep -qE -e "$FAILURE_PATTERN" "$LOG"; then
+if grep -E -e "$FAILURE_PATTERN" "$LOG" | grep -qvE -e "$IGNORE_PATTERN"; then
     echo "The server reported an error while starting:"
-    grep -nE -A 20 -e "$FAILURE_PATTERN" "$LOG" | head -80
+    grep -nE -A 20 -e "$FAILURE_PATTERN" "$LOG" | grep -vE -e "$IGNORE_PATTERN" | head -80
     exit 1
 fi
 if ! grep -qE 'Done \([0-9.]+s\)!' "$LOG"; then
