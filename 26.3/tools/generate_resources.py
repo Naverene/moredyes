@@ -1190,9 +1190,9 @@ def recipes(jars, w, kinds, colors):
         # A boat from five dyed planks, like vanilla's; a dyed boat and a chest make a chest boat; any boat or chest
         # boat (dyed or not) and a dye make a dyed one.
         shaped('boat_%s' % c, b('boat'), 1, ['P P', 'PPP'], {'P': b('oak_planks')}, group='boat')
-        shapeless('chest_boat_%s' % c, b('chest_boat'), 1, ['minecraft:chest', b('boat')], 'transportation')
-        shapeless('dyeing/boat_%s' % c, b('boat'), 1, ['#%s:boats' % MOD, dye], 'transportation')
-        shapeless('dyeing/chest_boat_%s' % c, b('chest_boat'), 1, ['#minecraft:chest_boats', dye], 'transportation')
+        shapeless('chest_boat_%s' % c, b('chest_boat'), 1, ['minecraft:chest', b('boat')], 'misc')
+        shapeless('dyeing/boat_%s' % c, b('boat'), 1, ['#%s:boats' % MOD, dye], 'misc')
+        shapeless('dyeing/chest_boat_%s' % c, b('chest_boat'), 1, ['#minecraft:chest_boats', dye], 'misc')
         wash('bed')
         wash('banner')
         bed('bed_%s' % c, b('bed'), b('wool'))
