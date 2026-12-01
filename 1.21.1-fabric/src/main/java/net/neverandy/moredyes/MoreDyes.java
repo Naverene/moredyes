@@ -23,6 +23,7 @@ import net.neverandy.moredyes.color.MixColor;
 import net.neverandy.moredyes.color.MixColors;
 import net.neverandy.moredyes.compat.ironchest.IronChestCompat;
 import net.neverandy.moredyes.compat.storagedrawers.StorageDrawersCompat;
+import net.neverandy.moredyes.entity.DyedBoats;
 import net.neverandy.moredyes.entity.DyedCollars;
 import net.neverandy.moredyes.entity.DyedSheep;
 import net.neverandy.moredyes.handler.CauldronWashing;
@@ -50,6 +51,7 @@ public class MoreDyes implements ModInitializer {
                 Toggles.unknownTypes(), Toggles.knownTypes());
         }
         ModItems.register();
+        DyedBoats.register();
         ModComponents.register();
         ModBlockEntities.register();
         ModCreativeTabs.register();

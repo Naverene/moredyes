@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "boat",
+  "pattern": [
+    "P P",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "moredyes:plank_4c6572"
+    }
+  },
+  "result": {
+    "item": "moredyes:boat_4c6572"
+  }
+}

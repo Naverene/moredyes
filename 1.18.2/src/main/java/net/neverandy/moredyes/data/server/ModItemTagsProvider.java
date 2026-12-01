@@ -15,6 +15,8 @@ import net.minecraftforge.common.Tags;
 import net.minecraft.tags.ItemTags;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.neverandy.moredyes.block.MDBlock;
+import net.neverandy.moredyes.entity.DyedBoats;
+import net.neverandy.moredyes.item.DyedBoatItem;
 import net.neverandy.moredyes.reference.Reference;
 
 /** The item side of ModBlockTagsProvider; these tags give the furnace burn times and vanilla recipe inputs. */
@@ -62,6 +64,11 @@ public class ModItemTagsProvider extends ItemTagsProvider
         for (Block box : MDBlock.shulkerBoxArray)
         {
             tag(SHULKER_BOXES).add(box.asItem());
+        }
+        // Dyed boats count as boats, so they can be dyed again.
+        for (DyedBoatItem boat : DyedBoats.boats)
+        {
+            tag(ItemTags.BOATS).add(boat);
         }
     }
 }

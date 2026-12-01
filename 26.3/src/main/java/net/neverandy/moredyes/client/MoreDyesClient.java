@@ -1,5 +1,8 @@
 package net.neverandy.moredyes.client;
 
+import net.minecraft.client.model.object.boat.BoatModel;
+import net.minecraft.client.renderer.entity.BoatRenderer;
+import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -30,6 +33,7 @@ import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent;
 import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
+import net.neverandy.moredyes.entity.DyedBoats;
 import net.neverandy.moredyes.MoreDyes;
 import net.neverandy.moredyes.color.MixColor;
 import net.neverandy.moredyes.compat.storagedrawers.StorageDrawersCompat;
@@ -55,6 +59,8 @@ public class MoreDyesClient {
         modBus.addListener(MoreDyesClient::itemTints);
         modBus.addListener(MoreDyesClient::specialRenderers);
         modBus.addListener(MoreDyesClient::renderers);
+        modBus.addListener(MoreDyesClient::boatLayers);
+        modBus.addListener(MoreDyesClient::reloadListeners);
         modBus.addListener(MoreDyesClient::renderStateModifiers);
         // Optional compat, only touched when the other mod is installed.
         if (ModList.get().isLoaded(StorageDrawersCompat.MOD_ID)) {
@@ -100,6 +106,21 @@ public class MoreDyesClient {
         // their colors.
         event.registerBlockEntityRenderer(BlockEntityTypes.BANNER, DyedBannerRenderer::new);
         event.registerBlockEntityRenderer(BlockEntityTypes.SHULKER_BOX, DyedShulkerBoxRenderer::new);
+        // Dyed boats are drawn by vanilla's boat renderer, each with its own model layer and tinted texture.
+        for (DyedBoats.Entry boat : DyedBoats.ALL) {
+            event.registerEntityRenderer(boat.entity().get(), context -> new BoatRenderer(context, DyedBoatTextures.layer(boat)));
+        }
+    }
+
+    /** Each dyed boat's model layer is vanilla's boat or chest boat model; only its texture differs. */
+    private static void boatLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        for (DyedBoats.Entry boat : DyedBoats.ALL) {
+            event.registerLayerDefinition(DyedBoatTextures.layer(boat), boat.chest() ? BoatModel::createChestBoatModel : BoatModel::createBoatModel);
+        }
+    }
+
+    private static void reloadListeners(AddClientReloadListenersEvent event) {
+        event.addListener(Identifier.fromNamespaceAndPath(MoreDyes.MOD_ID, "dyed_boat_textures"), DyedBoatTextures.INSTANCE);
     }
 
     private static void renderStateModifiers(RegisterRenderStateModifiersEvent event) {

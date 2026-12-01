@@ -419,6 +419,9 @@ public final class TintSources {
         // Signs: the item, and the model the sign renderer draws
         add("sign", new ResourceLocation("minecraft", "textures/items/sign.png"), GREY, false);
         add("sign/model", new ResourceLocation("minecraft", "textures/entity/sign.png"), GREY, true);
+        // Boats: the item, and the model the boat renderer draws
+        add("boat", new ResourceLocation("minecraft", "textures/items/boat.png"), GREY, false);
+        add("boat/model", new ResourceLocation("minecraft", "textures/entity/boat.png"), GREY, true);
 
         // Beds: the sheet takes the dye (or stays vanilla's red); the white pillow and the wooden frame, in the planks
         // the bed was made from, are drawn over it (see MDBlockDyedBed).

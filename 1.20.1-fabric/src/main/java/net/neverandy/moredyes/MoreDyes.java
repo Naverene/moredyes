@@ -11,6 +11,7 @@ import net.neverandy.moredyes.compat.storagedrawers.StorageDrawersCompat;
 import net.neverandy.moredyes.entity.DyedCollars;
 import net.neverandy.moredyes.entity.DyedSheep;
 import net.neverandy.moredyes.handler.CauldronWashing;
+import net.neverandy.moredyes.entity.DyedBoats;
 import net.neverandy.moredyes.item.MDItem;
 import net.neverandy.moredyes.item.MDTabs;
 import net.neverandy.moredyes.item.crafting.ModRecipes;
@@ -40,6 +41,7 @@ public class MoreDyes implements ModInitializer
                     Toggles.unknownTypes(), Toggles.knownTypes());
         }
         MDItem.register();
+        DyedBoats.register();
         MDTabs.register();
         ModTileEntities.register();
         ModWorldGen.register();

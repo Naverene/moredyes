@@ -3,6 +3,8 @@ package net.neverandy.moredyes;
 import net.minecraftforge.fml.client.registry.ClientRegistry;
 import net.neverandy.moredyes.api.MoreDyesAPI;
 import net.neverandy.moredyes.client.DyedPistonRenderer;
+import net.neverandy.moredyes.client.DyedBoatRenderer;
+import net.minecraftforge.fml.client.registry.RenderingRegistry;
 import net.neverandy.moredyes.network.ModNetwork;
 import net.neverandy.moredyes.client.ChestRenderer;
 import net.neverandy.moredyes.client.DyedSignRenderer;
@@ -39,6 +41,7 @@ import net.neverandy.moredyes.block.MDBlock;
 import net.neverandy.moredyes.compat.ironchest.IronChestCompat;
 import net.neverandy.moredyes.compat.ironshulkerbox.IronShulkerBoxCompat;
 import net.neverandy.moredyes.compat.storagedrawers.StorageDrawersCompat;
+import net.neverandy.moredyes.entity.DyedBoats;
 import net.neverandy.moredyes.item.MDItem;
 import net.neverandy.moredyes.item.crafting.ModRecipes;
 import net.neverandy.moredyes.reference.ColorStrings;
@@ -157,6 +160,7 @@ public class MoreDyes
         FMLJavaModLoadingContext.get().getModEventBus().addGenericListener(Block.class, EventPriority.LOW,
                 (RegistryEvent.Register<Block> event) -> warnUnknownTypes());
         MDItem.initialize();
+        DyedBoats.register(FMLJavaModLoadingContext.get().getModEventBus());
         ModWorldGen.register(FMLJavaModLoadingContext.get().getModEventBus());
         ModTileEntities.register(FMLJavaModLoadingContext.get().getModEventBus());
         MinecraftForge.EVENT_BUS.addListener(ModWorldGen::onBiomeLoading);
@@ -223,6 +227,10 @@ public class MoreDyes
         ClientRegistry.bindTileEntityRenderer(ModTileEntities.SIGN.get(), DyedSignRenderer::new);
         // Replaces the vanilla renderer for blocks being moved by pistons, so dyed pistons move their own heads.
         ClientRegistry.bindTileEntityRenderer(TileEntityType.PISTON, DyedPistonRenderer::new);
+        if (Toggles.boats)
+        {
+            RenderingRegistry.registerEntityRenderingHandler(DyedBoats.BOAT.get(), DyedBoatRenderer::new);
+        }
         // do something that can only be done on the client
         //LOGGER.info("Got game settings {}", event.getMinecraftSupplier().get().options);
         for (BlockGlass block: MDBlock.glassArray)

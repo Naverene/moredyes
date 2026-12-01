@@ -11,6 +11,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.neverandy.moredyes.api.MoreDyesAPI;
 import net.neverandy.moredyes.block.MDBlock;
+import net.neverandy.moredyes.entity.DyedBoats;
 import net.neverandy.moredyes.item.MDItem;
 import net.neverandy.moredyes.item.MDItemDye;
 import net.neverandy.moredyes.reference.Reference;
@@ -89,6 +90,11 @@ public final class ColorHandlers
         {
             int color = colorOf(dye.getRegistryName());
             event.getItemColors().register((stack, tintIndex) -> tintIndex == 0 ? color : WHITE, dye);
+        }
+        for (RegistryObject<Item> entry : DyedBoats.items())
+        {
+            int color = colorOf(entry.getId());
+            event.getItemColors().register((stack, tintIndex) -> tintIndex == 0 ? color : WHITE, entry.get());
         }
     }
 }

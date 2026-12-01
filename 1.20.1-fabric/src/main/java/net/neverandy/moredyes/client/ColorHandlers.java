@@ -7,6 +7,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.neverandy.moredyes.api.MoreDyesAPI;
 import net.neverandy.moredyes.block.MDBlock;
+import net.neverandy.moredyes.entity.DyedBoats;
 import net.neverandy.moredyes.item.MDItem;
 import net.neverandy.moredyes.item.MDItemDye;
 import net.neverandy.moredyes.reference.Reference;
@@ -78,6 +79,18 @@ public final class ColorHandlers
         {
             int color = colorOf(BuiltInRegistries.ITEM.getKey(dye));
             ColorProviderRegistry.ITEM.register((stack, tintIndex) -> tintIndex == 0 ? color : WHITE, dye);
+        }
+        // Dyed boats: layer 0 is the boat, layer 1 a chest boat's chest in its own colors.
+        for (Item[] boats : new Item[][] {DyedBoats.boats, DyedBoats.chestBoats})
+        {
+            for (Item boat : boats)
+            {
+                if (boat != null)
+                {
+                    int color = colorOf(BuiltInRegistries.ITEM.getKey(boat));
+                    ColorProviderRegistry.ITEM.register((stack, tintIndex) -> tintIndex == 0 ? color : WHITE, boat);
+                }
+            }
         }
     }
 }

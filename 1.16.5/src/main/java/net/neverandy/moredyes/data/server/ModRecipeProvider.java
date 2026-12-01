@@ -4,6 +4,7 @@ import net.neverandy.moredyes.item.crafting.BedRecipe;
 import net.minecraft.item.DyeColor;
 import com.google.gson.JsonObject;
 import net.minecraft.block.Block;
+import net.minecraft.block.Blocks;
 import net.minecraft.data.CookingRecipeBuilder;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.DirectoryCache;
@@ -26,6 +27,8 @@ import net.minecraftforge.common.crafting.ConditionalRecipe;
 import net.neverandy.moredyes.block.DyedShapes;
 import net.neverandy.moredyes.data.condition.WallsEnabledCondition;
 import net.neverandy.moredyes.block.MDBlock;
+import net.neverandy.moredyes.entity.DyedBoats;
+import net.neverandy.moredyes.item.DyedBoatItem;
 import net.neverandy.moredyes.item.MDItem;
 import net.neverandy.moredyes.reference.ColorStrings;
 import net.neverandy.moredyes.reference.Reference;
@@ -234,6 +237,7 @@ public class ModRecipeProvider extends RecipeProvider
             dyeable(i, MDBlock.andesiteArray[i], "andesite");
             dyeable(i, MDBlock.dioriteArray[i], "diorite");
             dyeable(i, MDBlock.concreteArray[i], "white_concrete");
+            boats(i);
             dyeable(i, MDBlock.concretePowderArray[i], "white_concrete_powder");
             washable(MDBlock.glassFoggyArray[i], "glass");
             lamps(i);
@@ -606,6 +610,17 @@ public class ModRecipeProvider extends RecipeProvider
                 return recipe.getAdvancementID();
             }
         };
+    }
+
+    /** Dyed boats: five dyed planks like a vanilla boat, or any boat (dyed or not) with a dye. */
+    private void boats(int i)
+    {
+        DyedBoatItem boat = DyedBoats.boats[i];
+        Block planks = MDBlock.oakPlankArray[i];
+        ShapedRecipeBuilder.shapedRecipe(boat).key('P', planks).patternLine("P P").patternLine("PPP")
+                .setGroup("boat").addCriterion("in_water", enteredBlock(Blocks.WATER)).build(out, id(boat.getRegistryName().getPath()));
+        ShapelessRecipeBuilder.shapelessRecipe(boat).addIngredient(ItemTags.BOATS).addIngredient(MDItem.dye[i])
+                .addCriterion("has_dye", hasItem(MDItem.dye[i])).build(out, id("dyeing/" + boat.getRegistryName().getPath()));
     }
 
     private void dyeable(int i, Block dyed, String vanilla)

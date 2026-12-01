@@ -67,6 +67,7 @@ public final class ConfigHandler
         Toggles.walls = flag(properties, "wall_blocks");
         Toggles.fences = flag(properties, "fence_blocks");
         Toggles.panes = flag(properties, "pane_blocks");
+        Toggles.boats = flag(properties, "boats");
         List<String> disabled = new ArrayList<>();
         for (String name : properties.getProperty("disabled_blocks", "").split(","))
         {
@@ -110,6 +111,8 @@ public final class ConfigHandler
             writer.write("fence_blocks=" + Toggles.fences + "\n\n");
             writer.write("# Add dyed glass panes\n");
             writer.write("pane_blocks=" + Toggles.panes + "\n\n");
+            writer.write("# Add dyed boats and chest boats\n");
+            writer.write("boats=" + Toggles.boats + "\n\n");
             writer.write("# Block types to leave out, separated by commas, named as in their ids without the color: concretepowder leaves out\n");
             writer.write("# moredyes:concretepowder_334c59 and every other color. Leaving out a block also leaves out its slabs, stairs and walls,\n");
             writer.write("# and stoneslab, stonestairs or stonewall leave out just one shape. For example chest,piston,sign\n");

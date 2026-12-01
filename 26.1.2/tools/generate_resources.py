@@ -631,6 +631,8 @@ def main():
             'type': 'minecraft:model', 'model': dye_model, 'tints': [DYE_COLOR for _ in dye_tints]}})
         names['item.%s.dye_%s' % (MOD, color)] = '%s Dye' % color.upper()
 
+    boats(w, colors, names)
+
     for tab, title in [('dyes', 'Dyes'), ('blocks', 'Blocks'), ('trees', 'Trees'), ('plants', 'Plants'),
                        ('shapes', 'Slabs and Stairs')]:
         names['itemGroup.%s.%s' % (MOD, tab)] = 'More Dyes ' + title
@@ -845,6 +847,26 @@ def chiseling(w, kinds, colors):
         group(MOD, name, ['minecraft:' + vanilla] + dyed(group_kinds))
 
 
+
+def boats(w, colors, names):
+    """Dyed boats and chest boats (entity/DyedBoats.java). Their items are one grey boat texture tinted like the dyes;
+    a chest boat's chest is a second layer in its own colors. The textures come from tools/make_boat_textures.py at
+    the top of the repository."""
+    w.write('assets/%s/models/item/dyed_boat.json' % MOD,
+            {'parent': 'minecraft:item/generated', 'textures': {'layer0': MOD + ':item/dyed_boat'}})
+    w.write('assets/%s/models/item/dyed_chest_boat.json' % MOD,
+            {'parent': 'minecraft:item/generated', 'textures': {'layer0': MOD + ':item/dyed_chest_boat',
+                                                                 'layer1': MOD + ':item/dyed_chest_boat_chest'}})
+    for color in colors:
+        for kind, label in (('boat', 'Boat'), ('chest_boat', 'Boat with Chest')):
+            name = '%s_%s' % (kind, color)
+            w.write('assets/%s/items/%s.json' % (MOD, name), {'model': {
+                'type': 'minecraft:model', 'model': '%s:item/dyed_%s' % (MOD, kind),
+                'tints': [DYE_COLOR] + ([{'type': 'minecraft:constant', 'value': -1}] if kind == 'chest_boat' else [])}})
+            # Like vanilla's boats, each color is its own entity type, named like its item.
+            names['item.%s.%s' % (MOD, name)] = names['entity.%s.%s' % (MOD, name)] = '%s %s' % (color.upper(), label)
+
+
 def tags(jars, w, kinds, colors):
     """Adds each kind to every vanilla and NeoForge tag its vanilla block or item is listed in."""
     out = {}  # (registry, tag) -> set of ids
@@ -887,6 +909,13 @@ def tags(jars, w, kinds, colors):
     add('item', 'minecraft:logs_that_burn', logs)
     add('block', 'minecraft:flower_pots', ['%s:potted_%s_%s' % (MOD, k, c) for k in POTTABLE for c in colors])
     add('item', 'c:dyes', ['%s:dye_%s' % (MOD, c) for c in colors])
+    # Dyed boats count as boats. moredyes:boats is the boats without a chest (minecraft:boats has the chest boats too),
+    # which a dye turns into a dyed boat.
+    boats = ['%s:boat_%s' % (MOD, c) for c in colors]
+    plain = [e for e in jars.json('data/minecraft/tags/item/boats.json')['values'] if not e.startswith('#')]
+    add('item', 'minecraft:boats', boats)
+    add('item', 'minecraft:chest_boats', ['%s:chest_boat_%s' % (MOD, c) for c in colors])
+    add('item', MOD + ':boats', plain + boats)
     add('item', MOD + ':dyes', ['%s:dye_%s' % (MOD, c) for c in colors])  # MoreDyesAPI.DYES
     # The dyed Storage Drawers only exist when Storage Drawers is installed, so they are optional entries. Storage
     # Drawers' own item tags let its keys, upgrades and recipes treat them like its drawers.
@@ -1061,6 +1090,12 @@ def recipes(jars, w, kinds, colors):
         # make a dyed bed. A shulker box of any color and a dye make a dyed one, keeping its contents, like vanilla.
         # Dyeing a bed keeps the planks it was made from.
         transmute('dyeing/bed_%s' % c, '#minecraft:beds', dye, b('bed'), 'bed_dye')
+        # A boat from five dyed planks, like vanilla's; a dyed boat and a chest make a chest boat; any boat or chest
+        # boat (dyed or not) and a dye make a dyed one.
+        shaped('boat_%s' % c, b('boat'), 1, ['P P', 'PPP'], {'P': b('oak_planks')}, group='boat')
+        shapeless('chest_boat_%s' % c, b('chest_boat'), 1, ['minecraft:chest', b('boat')], 'transportation')
+        shapeless('dyeing/boat_%s' % c, b('boat'), 1, ['#%s:boats' % MOD, dye], 'transportation')
+        shapeless('dyeing/chest_boat_%s' % c, b('chest_boat'), 1, ['#minecraft:chest_boats', dye], 'transportation')
         wash('bed')
         wash('banner')
         bed('bed_%s' % c, b('bed'), b('wool'))

@@ -33,6 +33,7 @@ public class ConfigHandler
     private static ForgeConfigSpec.BooleanValue slabBlocks;
     private static ForgeConfigSpec.BooleanValue fenceBlocks;
     private static ForgeConfigSpec.BooleanValue paneBlocks;
+    private static ForgeConfigSpec.BooleanValue boats;
     private static ForgeConfigSpec.ConfigValue<List<? extends String>> disabledBlocks;
     private static ForgeConfigSpec.BooleanValue ironChests;
     private static ForgeConfigSpec.BooleanValue storageDrawers;
@@ -54,6 +55,7 @@ public class ConfigHandler
                 .define("wall_blocks", true);
         fenceBlocks = CLIENT_BUILDER.comment("Add dyed wooden fences").define("fence_blocks", true);
         paneBlocks = CLIENT_BUILDER.comment("Add dyed glass panes").define("pane_blocks", true);
+        boats = CLIENT_BUILDER.comment("Add dyed boats").define("boats", true);
         disabledBlocks = CLIENT_BUILDER.comment("Block types to leave out, named as in their ids without the color: \"concretepowder\" leaves out",
                 "moredyes:concretepowder_334c59 and every other color. Leaving out a block also leaves out its slabs, stairs and walls,",
                 "and \"stoneslab\", \"stonestairs\" or \"stonewall\" leave out just one shape. For example [\"chest\", \"piston\", \"sign\"].",
@@ -92,6 +94,7 @@ public class ConfigHandler
         Toggles.walls = wallBlocks.get();
         Toggles.fences = fenceBlocks.get();
         Toggles.panes = paneBlocks.get();
+        Toggles.boats = boats.get();
         Toggles.setDisabledTypes(disabledBlocks.get());
         Toggles.ironChests = ironChests.get();
         Toggles.storageDrawers = storageDrawers.get();

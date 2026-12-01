@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "minecraft:chest_boats"
+    },
+    {
+      "item": "moredyes:4d73c5_dye"
+    }
+  ],
+  "result": {
+    "item": "moredyes:chestboat_4d73c5"
+  }
+}

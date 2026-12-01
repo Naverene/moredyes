@@ -16,12 +16,14 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neverandy.moredyes.block.DyedShapes;
 import net.neverandy.moredyes.block.MDBlock;
+import net.neverandy.moredyes.entity.DyedBoats;
+import net.neverandy.moredyes.toggle.Toggles;
 import net.neverandy.moredyes.reference.Reference;
 import net.neverandy.moredyes.tileentity.ModTileEntities;
 
 import java.util.List;
 
-/** Client-only setup: which blocks are see-through, and the renderers for chests, signs, pistons, beds, banners, shulker boxes, sheep and llamas. */
+/** Client-only setup: which blocks are see-through, and the renderers for chests, signs, pistons, beds, banners, shulker boxes, boats, sheep and llamas. */
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class ClientSetup
 {
@@ -104,6 +106,11 @@ public final class ClientSetup
         event.registerBlockEntityRenderer(ModTileEntities.BED.get(), DyedBedRenderer::new);
         event.registerBlockEntityRenderer(BlockEntityType.BANNER, DyedBannerRenderer::new);
         event.registerBlockEntityRenderer(BlockEntityType.SHULKER_BOX, DyedShulkerBoxRenderer::new);
+        if (Toggles.boats)
+        {
+            event.registerEntityRenderer(DyedBoats.BOAT.get(), context -> new DyedBoatRenderer<>(context, false));
+            event.registerEntityRenderer(DyedBoats.CHEST_BOAT.get(), context -> new DyedBoatRenderer<>(context, true));
+        }
     }
 
     /** In 1.19.2 the bed and shulker box atlases only hold the textures added to them, so the grey dyed ones are added. */

@@ -196,6 +196,18 @@ public final class Recipes {
         }
         GameRegistry.addShapelessRecipe(stack(MDBlocks.sign, 1, color), Item.sign, dye);
 
+        // Boats from five dyed planks of any wood in one shade, or a boat (vanilla or dyed) and a dye.
+        if (MDItems.boat != null) {
+            for (Block plank : new Block[] { MDBlocks.plank, MDBlocks.birchPlank, MDBlocks.sprucePlank,
+                MDBlocks.junglePlank, MDBlocks.acaciaPlank, MDBlocks.darkOakPlank }) {
+                addFirst(new ShapedOreRecipe(new ItemStack(MDItems.boat, 1, color), "P P", "PPP", 'P',
+                    stack(plank, 1, color)));
+            }
+            GameRegistry.addShapelessRecipe(new ItemStack(MDItems.boat, 1, color), Item.boat, dye);
+            GameRegistry.addShapelessRecipe(new ItemStack(MDItems.boat, 1, color), new ItemStack(MDItems.boat, 1, -1),
+                dye);
+        }
+
         // Flowers: eight vanilla flowers around a dye. Minecraft 1.4.7 only has the dandelion and the rose (poppy);
         // the others come from the plants nearest them: alliums from roses and dandelions, azure bluets from grass,
         // oxeye daisies from ferns, orchids from lily pads (both grow in swamps), lilies of the valley from vines.

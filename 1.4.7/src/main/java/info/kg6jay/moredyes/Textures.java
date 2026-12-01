@@ -7,6 +7,7 @@ public final class Textures {
     public static final String CHEST = "/moredyes/chest.png";
     public static final String LARGE_CHEST = "/moredyes/largechest.png";
     public static final String SIGN = "/moredyes/sign.png";
+    public static final String BOAT = "/moredyes/boat.png";
 
     public static final int WOOL = 0;
     public static final int STONE = 1;
@@ -136,6 +137,7 @@ public final class Textures {
     public static final int LAMP_SOLID = 126;
     public static final int LAMP_SOLID_ON = 127;
     public static final int LAMP_HALO = 128;
+    public static final int BOAT_ITEM = 129;
 
     private Textures() {}
 }

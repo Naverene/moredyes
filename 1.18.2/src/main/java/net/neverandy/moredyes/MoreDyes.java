@@ -36,6 +36,7 @@ import net.minecraftforge.common.crafting.CraftingHelper;
 import net.neverandy.moredyes.block.DyedShapes;
 import net.neverandy.moredyes.data.condition.WallsEnabledCondition;
 import net.neverandy.moredyes.block.MDBlock;
+import net.neverandy.moredyes.entity.DyedBoats;
 import net.neverandy.moredyes.item.MDItem;
 import net.neverandy.moredyes.item.crafting.ModRecipes;
 import net.neverandy.moredyes.reference.ColorStrings;
@@ -152,6 +153,7 @@ public class MoreDyes
         FMLJavaModLoadingContext.get().getModEventBus().addGenericListener(Block.class, EventPriority.LOW,
                 (RegistryEvent.Register<Block> event) -> warnUnknownTypes());
         MDItem.initialize();
+        DyedBoats.register(FMLJavaModLoadingContext.get().getModEventBus());
         ModWorldGen.register(FMLJavaModLoadingContext.get().getModEventBus());
         ModTileEntities.register(FMLJavaModLoadingContext.get().getModEventBus());
         ModRecipes.register(FMLJavaModLoadingContext.get().getModEventBus());

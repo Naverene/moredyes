@@ -27,10 +27,13 @@ import info.kg6jay.moredyes.compat.ironchest.client.IronChestClient;
 import info.kg6jay.moredyes.compat.notenoughpets.NotEnoughPetsCompat;
 import info.kg6jay.moredyes.compat.notenoughpets.client.NotEnoughPetsClient;
 import info.kg6jay.moredyes.compat.storagedrawers.client.StorageDrawersClient;
+import info.kg6jay.moredyes.entity.EntityMDBoat;
 import info.kg6jay.moredyes.entity.PetCollar;
 import info.kg6jay.moredyes.entity.SheepColor;
 import info.kg6jay.moredyes.handler.ConfigHandler;
+import info.kg6jay.moredyes.item.MDItem;
 import info.kg6jay.moredyes.item.SharedBlocks;
+import info.kg6jay.moredyes.render.RenderMDBoat;
 import info.kg6jay.moredyes.render.TileEntityMDBlockColoredChestRenderer;
 import info.kg6jay.moredyes.render.TileEntityMDPistonRenderer;
 import info.kg6jay.moredyes.render.TileEntityMDSignRenderer;
@@ -90,6 +93,9 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(EntitySheep.class, new RenderColoredSheep());
         // The same for wolves with a More Dyes collar.
         RenderingRegistry.registerEntityRenderingHandler(EntityWolf.class, new RenderColoredWolf());
+        if (MDItem.boat != null) {
+            RenderingRegistry.registerEntityRenderingHandler(EntityMDBoat.class, new RenderMDBoat());
+        }
     }
 
     @Override

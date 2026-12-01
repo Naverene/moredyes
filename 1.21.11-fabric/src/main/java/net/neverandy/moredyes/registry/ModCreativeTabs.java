@@ -11,6 +11,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 
+import net.neverandy.moredyes.entity.DyedBoats;
 import net.neverandy.moredyes.MoreDyes;
 import net.neverandy.moredyes.block.Kind;
 import net.neverandy.moredyes.color.MixColor;
@@ -54,6 +55,9 @@ public final class ModCreativeTabs {
                 .displayItems((parameters, output) -> {
                     for (Kind kind : kinds) {
                         MixColors.ALL.forEach(color -> output.accept(ModItems.get(kind, color)));
+                    }
+                    if (tab == Kind.Tab.TREES) {
+                        DyedBoats.ALL.forEach(boat -> output.accept(boat.item()));
                     }
                 })
                 .build());

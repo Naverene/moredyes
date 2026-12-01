@@ -18,10 +18,14 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.crafting.ConditionalRecipe;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.neverandy.moredyes.block.DyedShapes;
 import net.neverandy.moredyes.block.MDBlock;
+import net.neverandy.moredyes.entity.DyedBoats;
+import net.neverandy.moredyes.item.DyedBoatItem;
 import net.neverandy.moredyes.data.condition.WallsEnabledCondition;
 import net.neverandy.moredyes.item.MDItem;
 import net.neverandy.moredyes.item.crafting.BedRecipe;
@@ -233,6 +237,7 @@ public class ModRecipeProvider extends RecipeProvider
             dyeable(i, MDBlock.andesiteArray[i], "andesite");
             dyeable(i, MDBlock.dioriteArray[i], "diorite");
             dyeable(i, MDBlock.concreteArray[i], "white_concrete");
+            boats(i);
             dyeable(i, MDBlock.concretePowderArray[i], "white_concrete_powder");
             washable(MDBlock.glassFoggyArray[i], "glass");
             lamps(i);
@@ -607,6 +612,30 @@ public class ModRecipeProvider extends RecipeProvider
     }
 
     /** Eight vanilla blocks around a dye make eight dyed blocks, and water washes the color out again. */
+    /**
+     * Dyed boats: five dyed planks like a vanilla boat, a dyed boat and a chest for a chest boat, or any boat (dyed or
+     * not) with a dye.
+     */
+    private void boats(int i)
+    {
+        DyedBoatItem boat = DyedBoats.boats[i];
+        DyedBoatItem chestBoat = DyedBoats.chestBoats[i];
+        Block planks = MDBlock.oakPlankArray[i];
+        ShapedRecipeBuilder.shaped(boat).define('P', planks).pattern("P P").pattern("PPP")
+                .group("boat").unlockedBy("in_water", insideOf(Blocks.WATER)).save(out, id(name(boat)));
+        ShapelessRecipeBuilder.shapeless(chestBoat).requires(Items.CHEST).requires(boat)
+                .group("chest_boat").unlockedBy("has_boat", has(boat)).save(out, id(name(chestBoat)));
+        ShapelessRecipeBuilder.shapeless(boat).requires(ModItemTagsProvider.BOATS).requires(MDItem.dye[i])
+                .unlockedBy("has_dye", has(MDItem.dye[i])).save(out, id("dyeing/" + name(boat)));
+        ShapelessRecipeBuilder.shapeless(chestBoat).requires(ItemTags.CHEST_BOATS).requires(MDItem.dye[i])
+                .unlockedBy("has_dye", has(MDItem.dye[i])).save(out, id("dyeing/" + name(chestBoat)));
+    }
+
+    private static String name(Item item)
+    {
+        return ForgeRegistries.ITEMS.getKey(item).getPath();
+    }
+
     private void dyeable(int i, Block dyed, String vanilla)
     {
         ShapedRecipeBuilder.shaped(dyed, 8).define('S', mc(vanilla)).define('D', MDItem.dye[i])
