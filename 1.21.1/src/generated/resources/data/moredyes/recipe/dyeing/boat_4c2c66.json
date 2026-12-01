@@ -1,1 +1,1 @@
-{"type":"minecraft:crafting_shapeless","category":"transportation","ingredients":[{"tag":"moredyes:boats"},{"item":"moredyes:dye_4c2c66"}],"result":{"count":1,"id":"moredyes:boat_4c2c66"}}
+{"type":"minecraft:crafting_shapeless","category":"misc","ingredients":[{"tag":"moredyes:boats"},{"item":"moredyes:dye_4c2c66"}],"result":{"count":1,"id":"moredyes:boat_4c2c66"}}

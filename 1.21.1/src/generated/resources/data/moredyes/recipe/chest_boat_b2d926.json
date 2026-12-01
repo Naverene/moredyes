@@ -1,1 +1,1 @@
-{"type":"minecraft:crafting_shapeless","category":"transportation","ingredients":[{"item":"minecraft:chest"},{"item":"moredyes:boat_b2d926"}],"result":{"count":1,"id":"moredyes:chest_boat_b2d926"}}
+{"type":"minecraft:crafting_shapeless","category":"misc","ingredients":[{"item":"minecraft:chest"},{"item":"moredyes:boat_b2d926"}],"result":{"count":1,"id":"moredyes:chest_boat_b2d926"}}
