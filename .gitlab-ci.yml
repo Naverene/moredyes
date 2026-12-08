@@ -160,3 +160,14 @@ variables:
   extends: .build
   variables: { MC_DIR: "26.3", JAVA: "25" }
   rules: *rules
+
+"26.3-fabric":
+  extends: .build
+  variables: { MC_DIR: "26.3-fabric", JAVA: "25" }
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        paths: &p263f [ "26.3-fabric/**/*", "26.3/**/*", ".gitlab-ci.yml" ]
+        compare_to: $CI_MERGE_REQUEST_DIFF_BASE_SHA
+    - changes: *p263f
